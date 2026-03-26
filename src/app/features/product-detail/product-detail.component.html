@@ -1,0 +1,50 @@
+<div class="detail-page">
+
+  <a routerLink="/products" class="detail-page__back">
+    <i class="fa-solid fa-arrow-left"></i> Back to Products
+  </a>
+
+  @if (isLoading()) {
+    <div class="detail-page__loading">
+      <i class="fa-solid fa-spinner fa-spin"></i>
+      <p>Loading product...</p>
+    </div>
+  }
+
+  @if (product(); as p) {
+    <div class="detail-page__content">
+
+      <div class="detail-page__image">
+        <img [src]="p.thumbnail" [alt]="p.title" />
+      </div>
+
+      <div class="detail-page__info">
+        <span class="detail-page__category">{{ p.category }}</span>
+        <h1 class="detail-page__title">{{ p.title }}</h1>
+
+        <div class="detail-page__rating">
+          @for (star of getStars(p.rating); track $index) {
+            <i class="fa-solid fa-star"></i>
+          }
+          <span>({{ p.stock }} in stock)</span>
+        </div>
+
+        <p class="detail-page__price">RM{{ p.price.toFixed(2) }}</p>
+        <p class="detail-page__description">{{ p.description }}</p>
+
+        <button
+          class="detail-page__btn"
+          [class.added]="addedToCart()"
+          (click)="addToCart(p)">
+          @if (addedToCart()) {
+            <i class="fa-solid fa-check"></i> Added to Cart!
+          } @else {
+            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+          }
+        </button>
+
+      </div>
+    </div>
+  }
+
+</div>

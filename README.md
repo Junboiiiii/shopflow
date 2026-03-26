@@ -1,59 +1,117 @@
-# Shopflow
+# 🛍️ ShopFlow — Angular E-commerce App
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.22.
+A modern, fully responsive e-commerce single-page application built with Angular 19.
+Live Demo: [Coming Soon](#)
 
-## Development server
+---
 
-To start a local development server, run:
+## 📸 Features
 
+- 🛒 Browse 100+ products from DummyJSON API
+- 🔍 Search products by name, brand or category
+- 🗂️ Filter products by category
+- 📦 Product detail page with ratings and stock info
+- 🛍️ Cart with quantity controls and order summary
+- 💳 Checkout with form validation and multiple payment methods
+- 🏦 Payment methods: DuitNow, Visa/Mastercard, ShopFlow Credit, Apple Pay
+- 🌙 Smooth 3D page transition animations
+- 🔔 Toast notifications for cart actions
+- 💰 Prices displayed in Malaysian Ringgit (MYR)
+- 📱 Fully responsive design
+
+---
+
+## 🚀 Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Angular 19 | Frontend framework |
+| TypeScript | Type safety |
+| SCSS + BEM | Styling methodology |
+| Angular Signals | Reactive state management |
+| Angular Animations | Page transitions & UI effects |
+| Reactive Forms | Form handling & validation |
+| HttpClient | REST API integration |
+| DummyJSON API | Product data source |
+| Font Awesome | Icon library |
+
+---
+
+## 📁 Project Structure
+```
+src/app/
+├── core/
+│   ├── animations/       # Route transition animations
+│   └── services/         # ProductService, CartService, ToastService
+├── shared/
+│   └── components/       # Navbar, Toast
+├── features/
+│   ├── home/             # Landing page
+│   ├── products/         # Product listing with search & filter
+│   ├── product-detail/   # Single product view
+│   ├── cart/             # Shopping cart
+│   └── checkout/         # Order form & payment
+└── models/               # TypeScript interfaces
+```
+
+---
+
+## ⚙️ Getting Started
+
+### Prerequisites
+- Node.js v18+
+- Angular CLI v19+
+
+### Installation
 ```bash
+# Clone the repository
+git clone https://github.com/YOUR_USERNAME/shopflow.git
+
+# Navigate into the project
+cd shopflow
+
+# Install dependencies
+npm install
+
+# Start development server
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Then open `http://localhost:4200` in your browser.
 
-## Code scaffolding
+---
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## 🔌 API Reference
 
-```bash
-ng generate component component-name
-```
+This project uses [DummyJSON](https://dummyjson.com) as the product data source.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+| Endpoint | Description |
+|---|---|
+| `/products?limit=100` | Fetch all products |
+| `/products/:id` | Fetch single product |
+| `/products/categories` | Fetch all categories |
 
-```bash
-ng generate --help
-```
+Prices are converted from USD to MYR using a fixed rate of **4.7**.
 
-## Building
+---
 
-To build the project run:
-
+## 📦 Build for Production
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Output will be in the `dist/` folder.
 
-## Running unit tests
+---
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## 👨‍💻 Author
 
-```bash
-ng test
-```
+**Your Name**
+- GitHub: [@your_username](https://github.com/your_username)
+- LinkedIn: [your_linkedin](https://linkedin.com/in/your_linkedin)
 
-## Running end-to-end tests
+---
 
-For end-to-end (e2e) testing, run:
+## 📄 License
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+This project is open source and available under the [MIT License](LICENSE).

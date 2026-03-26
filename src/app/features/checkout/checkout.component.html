@@ -1,0 +1,186 @@
+<div class="checkout-page">
+
+  @if (isOrderPlaced()) {
+    <div class="checkout-page__success">
+      <i class="fa-solid fa-circle-check"></i>
+      <h2>Order Placed Successfully!</h2>
+      <p>Thank you for your purchase. Redirecting you to home...</p>
+    </div>
+  } @else {
+    <div class="checkout-page__header">
+      <h1>Checkout</h1>
+      <a routerLink="/cart" class="checkout-page__back">
+        <i class="fa-solid fa-arrow-left"></i> Back to Cart
+      </a>
+    </div>
+
+    <div class="checkout-page__content">
+
+      <form class="checkout-form" [formGroup]="checkoutForm" (ngSubmit)="onSubmit()">
+
+        <div class="checkout-form__section">
+          <h2><i class="fa-solid fa-user"></i> Personal Information</h2>
+          <div class="checkout-form__row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" formControlName="fullName" placeholder="John Doe" />
+              @if (isSubmitted() && f['fullName'].errors) {
+                <span class="error">Please enter your full name (min 3 characters)</span>
+              }
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" formControlName="email" placeholder="john@example.com" />
+              @if (isSubmitted() && f['email'].errors) {
+                <span class="error">Please enter a valid email</span>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="checkout-form__section">
+          <h2><i class="fa-solid fa-location-dot"></i> Shipping Address</h2>
+          <div class="form-group">
+            <label>Address</label>
+            <input type="text" formControlName="address" placeholder="123 Main Street" />
+            @if (isSubmitted() && f['address'].errors) {
+              <span class="error">Please enter your address</span>
+            }
+          </div>
+          <div class="checkout-form__row">
+            <div class="form-group">
+              <label>City</label>
+              <input type="text" formControlName="city" placeholder="Kuala Lumpur" />
+              @if (isSubmitted() && f['city'].errors) {
+                <span class="error">Please enter your city</span>
+              }
+            </div>
+            <div class="form-group">
+              <label>Postcode</label>
+              <input type="text" formControlName="zipCode" placeholder="50000" />
+              @if (isSubmitted() && f['zipCode'].errors) {
+                <span class="error">Please enter a valid 5-digit postcode</span>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="checkout-form__section">
+          <h2><i class="fa-solid fa-credit-card"></i> Payment Method</h2>
+
+          <div class="payment-methods">
+            @for (method of paymentMethods; track method.id) {
+              <div
+                class="payment-method"
+                [class.active]="selectedPayment() === method.id"
+                (click)="selectPayment(method.id)">
+                <div class="payment-method__radio">
+                  @if (selectedPayment() === method.id) {
+                    <i class="fa-solid fa-circle-dot"></i>
+                  } @else {
+                    <i class="fa-regular fa-circle"></i>
+                  }
+                </div>
+                <div class="payment-method__info">
+                  <span>{{ method.name }}</span>
+                </div>
+                <div class="payment-method__icon">
+                  @switch (method.id) {
+                    @case ('duitnow') {
+                      <i class="fa-solid fa-qrcode"></i>
+                    }
+                    @case ('visa') {
+                      <i class="fa-brands fa-cc-visa"></i>
+                    }
+                    @case ('shopflow') {
+                      <i class="fa-solid fa-wallet"></i>
+                    }
+                    @case ('applepay') {
+                      <i class="fa-brands fa-apple"></i>
+                    }
+                  }
+                </div>
+              </div>
+            }
+          </div>
+
+          @if (isCardPayment()) {
+            <div class="checkout-form__card-details">
+              <div class="form-group">
+                <label>Card Number</label>
+                <input type="text" formControlName="cardNumber" placeholder="1234567890123456" maxlength="16" />
+                @if (isSubmitted() && f['cardNumber'].errors) {
+                  <span class="error">Please enter a valid 16-digit card number</span>
+                }
+              </div>
+              <div class="checkout-form__row">
+                <div class="form-group">
+                  <label>Expiry Date</label>
+                  <input type="text" formControlName="expiryDate" placeholder="MM/YY" maxlength="5" />
+                  @if (isSubmitted() && f['expiryDate'].errors) {
+                    <span class="error">Please enter a valid expiry date (MM/YY)</span>
+                  }
+                </div>
+                <div class="form-group">
+                  <label>CVV</label>
+                  <input type="text" formControlName="cvv" placeholder="123" maxlength="3" />
+                  @if (isSubmitted() && f['cvv'].errors) {
+                    <span class="error">Please enter a valid 3-digit CVV</span>
+                  }
+                </div>
+              </div>
+            </div>
+          }
+
+          @if (selectedPayment() === 'duitnow') {
+            <div class="payment-info">
+              <i class="fa-solid fa-qrcode"></i>
+              <p>You will be redirected to DuitNow to complete your payment.</p>
+            </div>
+          }
+
+          @if (selectedPayment() === 'shopflow') {
+            <div class="payment-info">
+              <i class="fa-solid fa-wallet"></i>
+              <p>Your ShopFlow Credit balance will be used for this purchase.</p>
+            </div>
+          }
+
+          @if (selectedPayment() === 'applepay') {
+            <div class="payment-info">
+              <i class="fa-brands fa-apple"></i>
+              <p>You will be redirected to Apple Pay to complete your payment.</p>
+            </div>
+          }
+
+        </div>
+
+        <button type="submit" class="checkout-form__submit">
+          <i class="fa-solid fa-lock"></i>
+          Place Order — RM {{ cartService.totalPrice().toFixed(2) }}
+        </button>
+
+      </form>
+
+      <div class="checkout-page__summary">
+        <h2>Order Summary</h2>
+        @for (item of cartService.items(); track item.product.id) {
+          <div class="summary-item">
+            <img [src]="item.product.thumbnail" [alt]="item.product.title" />
+            <div class="summary-item__info">
+              <p>{{ item.product.title }}</p>
+              <span>x{{ item.quantity }}</span>
+            </div>
+            <p class="summary-item__price">RM {{ (item.product.price * item.quantity).toFixed(2) }}</p>
+          </div>
+        }
+        <div class="checkout-page__total">
+          <span>Total</span>
+          <span>RM {{ cartService.totalPrice().toFixed(2) }}</span>
+        </div>
+      </div>
+
+    </div>
+  }
+
+</div>

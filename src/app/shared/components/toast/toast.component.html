@@ -1,0 +1,14 @@
+<div class="toast-container">
+  @for (toast of toastService.toasts(); track toast.id) {
+    <div
+      class="toast toast--{{ toast.type }}"
+      [@toastAnimation]
+      (click)="toastService.remove(toast.id)">
+      <i class="fa-solid {{ toast.icon }}"></i>
+      <span>{{ toast.message }}</span>
+      <button class="toast__close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+  }
+</div>

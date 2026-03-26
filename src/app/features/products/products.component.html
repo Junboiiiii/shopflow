@@ -1,0 +1,72 @@
+<div class="products-page">
+
+  <div class="products-page__header">
+    <h1>Our Products</h1>
+    <p>Find exactly what you're looking for</p>
+    <div class="products-page__search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input
+        type="text"
+        placeholder="Search products, brands, categories..."
+        [ngModel]="searchQuery()"
+        (ngModelChange)="onSearch($event)" />
+      @if (searchQuery()) {
+        <button class="clear-btn" (click)="onSearch('')">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="products-page__categories">
+    <button
+      class="category-btn"
+      [class.active]="selectedCategory() === 'all'"
+      (click)="selectCategory('all')">
+      All
+    </button>
+    @for (category of categories(); track category) {
+      <button
+        class="category-btn"
+        [class.active]="selectedCategory() === category"
+        (click)="selectCategory(category)">
+        {{ category }}
+      </button>
+    }
+  </div>
+
+  @if (isLoading()) {
+    <div class="products-page__loading">
+      <i class="fa-solid fa-spinner fa-spin"></i>
+      <p>Loading products...</p>
+    </div>
+  } @else {
+    <div class="products-page__grid">
+      @for (product of filteredProducts(); track product.id) {
+        <a [routerLink]="['/products', product.id]" class="product-card">
+          <div class="product-card__image">
+            <img [src]="product.thumbnail" [alt]="product.title" />
+          </div>
+          <div class="product-card__info">
+            <span class="product-card__category">{{ product.category }}</span>
+            <h3 class="product-card__title">{{ product.title }}</h3>
+            <div class="product-card__footer">
+              <span class="product-card__price">RM{{ product.price.toFixed(2) }}</span>
+              <button class="product-card__btn" (click)="addToCart($event, product)">
+                <i class="fa-solid fa-cart-plus"></i>
+              </button>
+            </div>
+          </div>
+        </a>
+      }
+    </div>
+    @if (!isLoading() && filteredProducts().length === 0) {
+      <div class="products-page__empty">
+        <i class="fa-solid fa-box-open"></i>
+        <p>No products found for "<strong>{{ searchQuery() }}</strong>"</p>
+        <button (click)="onSearch('')">Clear Search</button>
+      </div>
+    }
+  }
+
+</div>
